@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Information about a scheduled or past meeting",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "projectName": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "participants": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ownerId": { "type": "string" },
+        "documents": {
+          "type": "array",
+          "items": { "$ref": "#/entities/DocumentMetadata" }
+        },
+        "audioStats": {
+          "type": "object",
+          "properties": {
+            "duration": { "type": "number" },
+            "transcription": { "type": "string" },
+            "summary": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "date", "time", "ownerId"]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "Global participant contacts for easy selection",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "address": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "Invitations for external users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "code": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "invitedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "DocumentMetadata": {
+      "title": "DocumentMetadata",
+      "description": "Metadata for documents attached to meetings",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "size": { "type": "number" },
+        "url": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/meetings/{meetingId}": {
+      "schema": "Meeting",
+      "description": "Meeting records"
+    },
+    "/participants/{participantId}": {
+      "schema": "Participant",
+      "description": "Saved participant contacts"
+    },
+    "/invites/{inviteId}": {
+      "schema": "Invite",
+      "description": "External user invitations"
+    }
+  }
+}

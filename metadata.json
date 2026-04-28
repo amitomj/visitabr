@@ -1,0 +1,8 @@
+{
+  "name": "MeetingCraft AI",
+  "description": "AI-powered meeting management platform with audio transcription, summarization, and document tracking for business travel.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
